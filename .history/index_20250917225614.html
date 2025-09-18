@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karnaugh Map Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- s -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/jointjs/3.7.7/joint.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/backbone.js/1.4.1/backbone-min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jointjs/3.7.7/joint.min.js"></script>
+    <!--  s  -->
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🔧 Karnaugh Map Generator</h1>
+
+      <!-- Instructions -->
+      <div class="instructions">
+        <h2>📖 How to Use</h2>
+        <button class="toggle-btn" onclick="toggleInstructions()">
+          Show / Hide Instructions
+        </button>
+        <div class="instructions-content" id="instructionsContent">
+          <p>
+            This tool lets you generate <b>Truth Tables</b>, <b>K-Maps</b>, and
+            <b>Simplified Boolean Expressions</b>.
+          </p>
+          <h3>Steps:</h3>
+          <ul>
+            <li><b>Select Variables</b>: Choose 2, 3, 4, or 5 variables.</li>
+            <li>
+              <b>Select Type</b>:
+              <ul>
+                <li><b>SOP</b>: Enter minterms (where output = 1).</li>
+                <li><b>POS</b>: Enter maxterms (where output = 0).</li>
+              </ul>
+            </li>
+            <li>
+              <b>Enter minterms/maxterms</b> as indices (e.g.,
+              <code>1,3,5,7</code>).
+            </li>
+            <li><b>Click Generate</b> to build the Truth Table and K-Map.</li>
+          </ul>
+
+          <h3>Interactivity:</h3>
+          <ul>
+            <li>
+              <b>Click any cell</b> in the Truth Table output column to toggle
+              0/1.
+            </li>
+            <li>
+              <b>Click any K-Map cell</b> to toggle its value (synchronized with
+              truth table).
+            </li>
+            <li>Groups of 1s are highlighted with different colors.</li>
+            <li>
+              Group explanations show <b>indices</b>, <b>binary values</b>, and
+              <b>simplified terms</b>.
+            </li>
+          </ul>
+
+          <h3>Outputs:</h3>
+          <ul>
+            <li>
+              <b>SOP (Sum of Products)</b> and
+              <b>POS (Product of Sums)</b> expressions.
+            </li>
+            <li><b>Minterms Table</b>: lists all included minterms.</li>
+            <li><b>Maxterms Table</b>: lists all excluded maxterms.</li>
+          </ul>
+
+          <p>
+            👉 Example: For 3 variables, SOP with minterms <code>1,3,5,7</code>,
+            you’ll see the simplified expression and groups automatically.
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <div class="control-group">
+          <label for="variables">Number of Variables:</label>
+          <select id="variables">
+            <option value="2">2 Variables</option>
+            <option value="3" selected>3 Variables</option>
+            <option value="4">4 Variables</option>
+            <option value="5">5 Variables</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="type">Expression Type:</label>
+          <select id="type">
+            <option value="sop" selected>SOP (Sum of Products)</option>
+            <option value="pos">POS (Product of Sums)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="minterms">Minterms (comma separated):</label>
+          <input
+            type="text"
+            id="minterms"
+            placeholder="e.g., 1,3,5,7"
+            value="1,3,5,7"
+          />
+        </div>
+        <div class="control-group">
+          <button onclick="generateKMap()">Generate K-Map</button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="truth-table">
+          <h2 class="section-title">Truth Table</h2>
+          <div id="truthTableContainer"></div>
+        </div>
+
+        <div class="kmap-section">
+          <h2 class="section-title">Karnaugh Map</h2>
+          <div id="kmapContainer"></div>
+          <div id="groupExplanations"></div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="results">
+        <div class="result-section">
+          <h2 class="section-title">Minimized Expressions</h2>
+          <div id="sopResult"></div>
+          <div id="posResult"></div>
+        </div>
+
+        <div class="result-section">
+          <h2 class="section-title">Standard Forms</h2>
+          <div class="terms-table">
+            <h3>Minterms Table</h3>
+            <div id="mintermsTable"></div>
+          </div>
+          <div class="terms-table">
+            <h3>Maxterms Table</h3>
+            <div id="maxtermsTable"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="result-section">
+      <h2 class="section-title">Logic Circuit</h2>
+      <div id="paper"></div>
+    </div>
+
+    <script>
+      function toggleInstructions() {
+        const content = document.getElementById("instructionsContent");
+        content.style.display =
+          content.style.display === "block" ? "none" : "block";
+      }
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
